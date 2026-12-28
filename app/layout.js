@@ -1,0 +1,1 @@
+import './globals.css';export const metadata={title:'Voice Browser Research Agent — Speak. Search. Cite.',description:'Voice-first read-only browser research agent with cited tables and CSV export.'};export default function RootLayout({children}){return<html lang="en"><body>{children}</body></html>}
