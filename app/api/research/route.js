@@ -17,7 +17,7 @@ async function enrich(task,sources){
  return parsed.rows.filter(r=>r.name&&r.source);
 }
 export async function POST(req){
- const {task=''}=await req.json().catch(()=>({}));const p=plan(task);
+ const {task='',workflow}=await req.json().catch(()=>({}));const p=plan(task,workflow);
  if(!p.task)return Response.json({error:'Say or type a research task.'},{status:400});
  if(p.blocked)return Response.json({plan:p,rows:[],summary:p.reason,mode:'blocked',sources:[]});
  let sources=[];try{sources=await search(p.task)}catch(e){}
